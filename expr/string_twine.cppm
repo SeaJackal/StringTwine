@@ -7,10 +7,10 @@ export namespace sea_jackal
 class StringTwine
 {
 public:
-    StringTwine(std::string_view str);
-    StringTwine(const char *str);
-    StringTwine(const std::string &str);
-    StringTwine(const StringTwine &left, const StringTwine &right);
+    StringTwine(std::string_view str) noexcept;
+    StringTwine(const char *str) noexcept;
+    StringTwine(const std::string &str) noexcept;
+    StringTwine(const StringTwine &left, const StringTwine &right) noexcept;
 
     StringTwine(const StringTwine &other) = default;
     StringTwine &operator=(const StringTwine &other) = delete;
@@ -29,5 +29,6 @@ private:
     } children_;
 };
 
-StringTwine operator+(const StringTwine &first, const StringTwine &second);
+StringTwine operator+(const StringTwine &first,
+                      const StringTwine &second) noexcept;
 }; // namespace sea_jackal
